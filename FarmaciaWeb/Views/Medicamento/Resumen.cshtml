@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Resumen de Compra";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white text-center">
+            <h4> BOLETA ELECTRONICA</h4>
+            <small>Farmacia Digital</small>
+        </div>
+        <div class="card-body">
+            <table class="table">
+                <tr><th>Nombre cliente</th><td>@ViewBag.Nombre</td></tr>
+                <tr><th>Tipo cliente</th><td>@ViewBag.TipoCliente</td></tr>
+                <tr><th>Cantidad de productos</th><td>@ViewBag.CantidadProductos</td></tr>
+                <tr><th>Total descuentos</th><td>$@ViewBag.TotalDescuentos</td></tr>
+                <tr class="table-success"><th>Total a pagar</th><td><strong>$@ViewBag.TotalAcumulado</strong></td></tr>
+            </table>
+        </div>
+        <div class="card-footer text-center">
+            <small>Gracias por su compra</small>
+        </div>
+    </div>
+    <div class="mt-3">
+        <a href="/Medicamento" class="btn btn-secondary">Volver</a>
+        <a href="/Cliente/Salir" class="btn btn-danger">Salir</a>
+    </div>
+</div>

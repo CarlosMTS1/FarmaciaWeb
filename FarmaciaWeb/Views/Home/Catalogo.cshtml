@@ -1,0 +1,32 @@
+﻿@model List<FarmaciaWeb.Models.Medicamento>
+
+@{
+    ViewData["Title"] = "Catálogo";
+}
+
+<div class="container mt-4">
+    <h2>💊 Catálogo de Medicamentos</h2>
+    <p>Encuentra todos nuestros productos disponibles</p>
+    <hr />
+
+    <div class="row">
+        @foreach (var m in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@m.Nombre</h5>
+                        <p class="card-text">@m.Descripcion</p>
+                        <p><strong>Categoria:</strong> @m.Categoria</p>
+                        <p><strong>Laboratorio:</strong> @m.Laboratorio</p>
+                        <p><strong>Vencimiento:</strong> @m.FechaVencimiento.ToString("dd/MM/yyyy")</p>
+                    </div>
+                    <div class="card-footer">
+                        <h5 class="text-success">$@m.Precio</h5>
+                        <small>Stock: @m.Stock unidades</small>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

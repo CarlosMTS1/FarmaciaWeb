@@ -1,0 +1,56 @@
+@model List<Medicamento>
+
+@{
+    ViewData["Title"] = "Medicamentos";
+}
+
+<div class="container mt-4">
+    <h2>Lista de Medicamentos</h2>
+    <p>
+        Bienvenido, <strong>@Context.Session.GetString("Nombre")</strong>
+        (@(Context.Session.GetInt32("TipoCliente") == 1 ? "Adulto Mayor" : "Público General"))
+    </p>
+
+    <div class="mb-3">
+        <a href="/Medicamento/Comprar" class="btn btn-success">🛒 Comprar</a>
+        <a href="/Medicamento/Resumen" class="btn btn-info">📄 Resumen</a>
+        <a href="/Medicamento/Crear" class="btn btn-primary">+ Agregar</a>
+        <a href="/Cliente/Salir" class="btn btn-danger">Salir</a>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Descripcion</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Vencimiento</th>
+                <th>Laboratorio</th>
+                <th>Categoria</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.Id</td>
+                    <td>@m.Nombre</td>
+                    <td>@m.Descripcion</td>
+                    <td>$@m.Precio</td>
+                    <td>@m.Stock</td>
+                    <td>@m.FechaVencimiento.ToString("dd/MM/yyyy")</td>
+                    <td>@m.Laboratorio</td>
+                    <td>@m.Categoria</td>
+                    <td>
+                        <a href="/Medicamento/Editar/@m.Id" class="btn btn-warning btn-sm">Editar</a>
+                        <a href="/Medicamento/Eliminar/@m.Id" class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Bienvenido";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white text-center">
+                    <h4>Farmacia Digital</h4>
+                    <small>Ingrese sus datos para continuar</small>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre del cliente</label>
+                            <input type="text" name="nombre" class="form-control" placeholder="Ingrese su nombre" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de cliente</label>
+                            <select name="tipoCliente" class="form-select" required>
+                                <option value="">-- Seleccione --</option>
+                                <option value="1">Adulto Mayor (15% descuento)</option>
+                                <option value="2">Público General</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

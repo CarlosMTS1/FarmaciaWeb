@@ -1,0 +1,33 @@
+@model List<Medicamento>
+
+@{
+    ViewData["Title"] = "Comprar Medicamento";
+}
+
+<div class="container mt-4">
+    <h2>Comprar Medicamento</h2>
+
+    @if (Context.Session.GetInt32("TipoCliente") == 1)
+    {
+        <div class="alert alert-success">Eres Adulto Mayor, tienes 15% de descuento</div>
+    }
+
+    <form method="post" action="/Medicamento/Comprar">
+        <div class="mb-3">
+            <label class="form-label">Seleccione medicamento</label>
+            <select name="medicamentoId" class="form-select" required>
+                <option value="">-- Seleccione --</option>
+                @foreach (var m in Model)
+                {
+                    <option value="@m.Id">@m.Nombre - $@m.Precio</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input type="number" name="cantidad" class="form-control" min="1" required />
+        </div>
+        <button type="submit" class="btn btn-success">Comprar</button>
+        <a href="/Medicamento" class="btn btn-secondary">Volver</a>
+    </form>
+</div>

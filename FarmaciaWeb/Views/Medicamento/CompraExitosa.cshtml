@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Compra Exitosa";
+}
+
+<div class="container mt-4">
+    <div class="alert alert-success">
+        <h4>✅ @ViewBag.Mensaje</h4>
+        <p>Descuento aplicado: $@ViewBag.Descuento</p>
+        <p><strong>Total pagado: $@ViewBag.Total</strong></p>
+    </div>
+    <a href="/Medicamento/Comprar" class="btn btn-success">Comprar otro</a>
+    <a href="/Medicamento/Resumen" class="btn btn-info">Ver resumen</a>
+    <a href="/Medicamento" class="btn btn-secondary">Volver al menu</a>
+</div>

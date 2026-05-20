@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Contacto";
+}
+
+<div class="container mt-4">
+    <h2>Contacto</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Información de contacto</h4>
+            <p><strong>Dirección:</strong> Llaquihue, Los Lagos</p>
+            <p><strong>Teléfono:</strong> +56 9 1234 5678</p>
+            <p><strong>Email:</strong> farmacia@gmail.com</p>
+            <p><strong>Horario:</strong> Lunes a Viernes 9:00 - 20:00</p>
+        </div>
+        <div class="col-md-6">
+            <h4>Envíanos un mensaje</h4>
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" class="form-control" placeholder="Tu nombre" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" placeholder="Tu email" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mensaje</label>
+                    <textarea class="form-control" rows="4" placeholder="Tu mensaje" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+        </div>
+    </div>
+</div>
