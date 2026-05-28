@@ -11,10 +11,21 @@
         (@(Context.Session.GetInt32("TipoCliente") == 1 ? "Adulto Mayor" : "Público General"))
     </p>
 
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Mensaje"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
     <div class="mb-3">
         <a href="/Medicamento/Comprar" class="btn btn-success">🛒 Comprar</a>
         <a href="/Medicamento/Resumen" class="btn btn-info">📄 Resumen</a>
-        <a href="/Medicamento/Crear" class="btn btn-primary">+ Agregar</a>
+        @if (Context.Session.GetString("Rol") == "admin")
+        {
+            <a href="/Medicamento/Crear" class="btn btn-primary">+ Agregar</a>
+        }
         <a href="/Cliente/Salir" class="btn btn-danger">Salir</a>
     </div>
 
@@ -45,9 +56,12 @@
                     <td>@m.Laboratorio</td>
                     <td>@m.Categoria</td>
                     <td>
-                        <a href="/Medicamento/Editar/@m.Id" class="btn btn-warning btn-sm">Editar</a>
-                        <a href="/Medicamento/Eliminar/@m.Id" class="btn btn-danger btn-sm"
-                           onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                        @if (Context.Session.GetString("Rol") == "admin")
+                        {
+                            <a href="/Medicamento/Editar/@m.Id" class="btn btn-warning btn-sm">Editar</a>
+                            <a href="/Medicamento/Eliminar/@m.Id" class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                        }
                     </td>
                 </tr>
             }

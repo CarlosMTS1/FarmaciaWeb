@@ -88,6 +88,7 @@ namespace FarmaciaWeb.Controllers
         {
             _context.Medicamentos.Add(m);
             _context.SaveChanges();
+            TempData["Mensaje"] = "Medicamento agregado con éxito";
             return RedirectToAction("Index");
         }
 
@@ -102,6 +103,7 @@ namespace FarmaciaWeb.Controllers
         {
             _context.Medicamentos.Update(m);
             _context.SaveChanges();
+            TempData["Mensaje"] = "Medicamento editado con éxito";
             return RedirectToAction("Index");
         }
 
@@ -110,6 +112,7 @@ namespace FarmaciaWeb.Controllers
             Medicamento m = _context.Medicamentos.FirstOrDefault(x => x.Id == id);
             _context.Medicamentos.Remove(m);
             _context.SaveChanges();
+            TempData["Mensaje"] = "Medicamento eliminado con éxito";
             return RedirectToAction("Index");
         }
     }
